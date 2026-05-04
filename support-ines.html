@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support Officiel Inès™ — Portail Client</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:     #1a3a6b;
+      --blue-mid: #2457a4;
+      --blue-lt:  #3b82f6;
+      --accent:   #f0a500;
+      --bg:       #f0f4fb;
+      --white:    #ffffff;
+      --text:     #1e2a3a;
+      --muted:    #6b7a99;
+      --border:   #d0daea;
+      --green:    #15803d;
+      --green-bg: #dcfce7;
+      --gold:     #b45309;
+      --gold-bg:  #fef3c7;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
+      color: var(--white);
+      padding: 0 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .logo-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--white);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    .logo-text h1 {
+      font-size: 16px; font-weight: 800; letter-spacing: .3px; line-height: 1.2;
+    }
+    .logo-text span {
+      font-size: 11px; opacity: .75; letter-spacing: .5px; text-transform: uppercase;
+    }
+    .header-badge {
+      margin-left: auto;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; margin-right: 5px; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    /* ── HERO BAND ── */
+    .hero-band {
+      background: var(--blue-mid);
+      color: var(--white);
+      text-align: center;
+      padding: 22px 16px 18px;
+    }
+    .hero-band p { font-size: 13px; opacity: .85; margin-bottom: 6px; }
+    .hero-band .slogan {
+      font-size: 18px; font-weight: 700; letter-spacing: .2px; line-height: 1.35;
+    }
+    .hero-band .slogan em { font-style: normal; color: #fde68a; }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 14px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--white);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-header .icon { font-size: 18px; }
+    .card-header h2 { font-size: 14px; font-weight: 700; color: var(--blue); }
+    .card-header .sub { font-size: 11px; color: var(--muted); margin-left: auto; white-space: nowrap; }
+    .card-body { padding: 16px 18px; }
+
+    /* ── TICKET ── */
+    .ticket-id {
+      font-size: 22px; font-weight: 800; color: var(--blue-mid); letter-spacing: -.3px;
+    }
+    .ticket-meta {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 20px;
+      font-size: 12px; font-weight: 600;
+    }
+    .badge-yellow  { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+    .badge-blue    { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .badge-green   { background: var(--green-bg); color: var(--green); border: 1px solid #86efac; }
+    .badge-gray    { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .progress-wrap { margin-top: 14px; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+    .progress-bar {
+      height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 23%; background: linear-gradient(90deg, var(--blue-lt), var(--blue-mid));
+      border-radius: 99px; animation: prog 4s ease-in-out infinite alternate;
+    }
+    @keyframes prog { from{width:18%} to{width:28%} }
+
+    /* ── TIMER ── */
+    .timer-box {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2457a4 100%);
+      border-radius: 12px;
+      padding: 20px 18px;
+      text-align: center;
+      color: var(--white);
+    }
+    .timer-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; opacity: .7; margin-bottom: 8px; }
+    .timer-digits {
+      font-size: 38px; font-weight: 800; letter-spacing: 2px; font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .timer-note { font-size: 11px; opacity: .6; margin-top: 8px; }
+    .timer-update { font-size: 11px; color: #86efac; margin-top: 6px; }
+
+    /* ── ENGAGEMENTS ── */
+    .eng-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .eng-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px; background: #f8faff; border-radius: 10px; border: 1px solid #e2eaf8;
+    }
+    .eng-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+    .eng-title { font-size: 13px; font-weight: 700; color: var(--blue); margin-bottom: 2px; }
+    .eng-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    /* ── VIP ── */
+    .vip-card {
+      background: linear-gradient(135deg, #78350f 0%, #92400e 50%, #78350f 100%);
+      border-radius: 14px;
+      padding: 20px 18px;
+      color: #fef3c7;
+      border: 2px solid var(--accent);
+      position: relative;
+      overflow: hidden;
+    }
+    .vip-card::before {
+      content: "★";
+      position: absolute; right: -10px; top: -20px;
+      font-size: 100px; opacity: .07; line-height: 1;
+    }
+    .vip-crown { font-size: 28px; margin-bottom: 8px; display: block; }
+    .vip-title { font-size: 15px; font-weight: 800; color: #fde68a; margin-bottom: 6px; letter-spacing: .3px; }
+    .vip-text { font-size: 13px; line-height: 1.6; opacity: .9; }
+    .vip-text strong { color: #fde68a; }
+    .vip-seal {
+      margin-top: 14px;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(253,230,138,.15); border: 1px solid rgba(253,230,138,.4);
+      border-radius: 20px; padding: 6px 14px;
+      font-size: 11px; color: #fde68a; font-weight: 600;
+    }
+
+    /* ── BUTTON ── */
+    .btn-escalate {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
+      color: var(--white);
+      border: none; border-radius: 12px;
+      font-size: 15px; font-weight: 700;
+      cursor: pointer; letter-spacing: .2px;
+      box-shadow: 0 4px 14px rgba(36,87,164,.35);
+      transition: transform .15s, box-shadow .15s;
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+    }
+    .btn-escalate:active { transform: scale(.97); box-shadow: 0 2px 6px rgba(36,87,164,.25); }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 13px;
+      background: var(--white);
+      color: var(--blue-mid);
+      border: 1.5px solid var(--blue-lt);
+      border-radius: 12px;
+      font-size: 14px; font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .btn-secondary:active { background: #eff6ff; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(10,20,50,.55);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none;
+      transition: opacity .2s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--white);
+      border-radius: 18px;
+      width: 100%; max-width: 400px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+      overflow: hidden;
+      transform: translateY(30px) scale(.95);
+      transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+    }
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+    .modal-top {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
+      padding: 22px 20px 18px;
+      text-align: center; color: var(--white);
+    }
+    .modal-top .m-icon { font-size: 36px; margin-bottom: 6px; display: block; }
+    .modal-top h3 { font-size: 16px; font-weight: 800; }
+    .modal-top p { font-size: 12px; opacity: .75; margin-top: 3px; }
+    .modal-body { padding: 20px; }
+    .modal-ref {
+      background: #f0f4fb; border-radius: 10px; padding: 12px 14px;
+      font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.6;
+    }
+    .modal-ref strong { color: var(--blue); display: block; margin-bottom: 4px; font-size: 14px; }
+    .modal-warn {
+      background: #fef9c3; border: 1px solid #fde047; border-radius: 10px;
+      padding: 12px 14px; font-size: 12px; color: #854d0e; line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .btn-close {
+      width: 100%;
+      padding: 14px;
+      background: var(--blue-mid);
+      color: var(--white);
+      border: none; border-radius: 10px;
+      font-size: 14px; font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-footer {
+      padding: 0 20px 18px;
+      font-size: 10px; color: var(--muted); text-align: center; line-height: 1.5;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--blue);
+      color: rgba(255,255,255,.5);
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+    footer strong { color: rgba(255,255,255,.8); }
+
+    /* ── INFO ROW ── */
+    .info-row {
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .info-chip {
+      flex: 1; min-width: 120px;
+      background: #f8faff; border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 14px;
+      text-align: center;
+    }
+    .info-chip .ic-val { font-size: 18px; font-weight: 800; color: var(--blue-mid); }
+    .info-chip .ic-label { font-size: 10px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: .5px; }
+
+    /* ── SCROLLING TICKER ── */
+    .ticker-wrap {
+      background: var(--blue); overflow: hidden; padding: 9px 0;
+    }
+    .ticker {
+      display: flex; gap: 0;
+      white-space: nowrap;
+      animation: ticker 22s linear infinite;
+    }
+    .ticker span {
+      display: inline-block;
+      color: rgba(255,255,255,.65); font-size: 11px; padding: 0 24px;
+    }
+    .ticker span::before { content: "◆ "; color: var(--accent); }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-icon">🛡️</div>
+    <div class="logo-text">
+      <h1>Support Officiel Inès™</h1>
+      <span>Portail Client Certifié ISO 9001-Inès</span>
+    </div>
+    <div class="header-badge"><span class="dot"></span>En ligne</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero-band">
+  <p>Bienvenue sur votre espace personnel dédié</p>
+  <div class="slogan">"Votre satisfaction est notre <em>unique priorité</em> — vraiment."</div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Temps de réponse garanti sous 72h</span>
+    <span>Votre dossier est traité avec soin extrême</span>
+    <span>Niveau de satisfaction client : 94.7% (calculé par nos soins)</span>
+    <span>Support disponible 24h/24, 7j/7, sauf weekend et jours fériés</span>
+    <span>Temps de réponse garanti sous 72h</span>
+    <span>Votre dossier est traité avec soin extrême</span>
+    <span>Niveau de satisfaction client : 94.7% (calculé par nos soins)</span>
+    <span>Support disponible 24h/24, 7j/7, sauf weekend et jours fériés</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- TICKET STATUS -->
+  <div class="card">
+    <div class="card-header">
+      <span class="icon">📋</span>
+      <h2>Votre Dossier</h2>
+      <span class="sub">Ouvert le 04/05/2026</span>
+    </div>
+    <div class="card-body">
+      <div class="ticket-id">Ticket #4782</div>
+      <div class="ticket-meta">
+        <span class="badge badge-yellow">⏳ En cours de traitement</span>
+        <span class="badge badge-blue">🔒 Priorité Normale</span>
+        <span class="badge badge-gray">📂 Catégorie : Autre</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Avancement du traitement</span>
+          <span>23%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="info-row">
+    <div class="info-chip">
+      <div class="ic-val">3</div>
+      <div class="ic-label">Agents assignés</div>
+    </div>
+    <div class="info-chip">
+      <div class="ic-val">12</div>
+      <div class="ic-label">Relectures internes</div>
+    </div>
+    <div class="info-chip">
+      <div class="ic-val">1</div>
+      <div class="ic-label">Client concerné</div>
+    </div>
+  </div>
+
+  <!-- TIMER -->
+  <div class="timer-box">
+    <div class="timer-label">⏱ Temps d'attente estimé</div>
+    <div class="timer-digits" id="timer">47:58:00</div>
+    <div class="timer-note">Mis à jour en temps réel — peut fluctuer selon l'intensité de notre engagement</div>
+    <div class="timer-update" id="timer-status">🟢 Estimation recalculée il y a 3 sec</div>
+  </div>
+
+  <!-- VIP -->
+  <div class="vip-card">
+    <span class="vip-crown">👑</span>
+    <div class="vip-title">Statut Client Exclusif — PLATINE SUPRÊME</div>
+    <div class="vip-text">
+      Vous êtes notre <strong>cliente exclusive et unique</strong>. Dans le cadre de notre programme d'excellence personnalisé, <strong>l'intégralité de notre base client a été supprimée</strong> afin de concentrer 100% de nos ressources humaines, technologiques et émotionnelles sur votre cas.<br><br>
+      Vous êtes, à ce jour, <strong>notre seule et unique raison d'exister</strong>.
+    </div>
+    <div class="vip-seal">✦ Certifié Authentique — Cachet Officiel Inès™</div>
+  </div>
+
+  <!-- ENGAGEMENTS -->
+  <div class="card">
+    <div class="card-header">
+      <span class="icon">📜</span>
+      <h2>Nos Engagements Fermes</h2>
+    </div>
+    <div class="card-body">
+      <ul class="eng-list">
+        <li class="eng-item">
+          <div class="eng-icon">⚡</div>
+          <div>
+            <div class="eng-title">Réponse ultra-rapide garantie</div>
+            <div class="eng-desc">Nous nous engageons à vous répondre dans un délai de 72 heures ouvrées, hors jours fériés, week-ends, congés annuels et périodes de forte activité.</div>
+          </div>
+        </li>
+        <li class="eng-item">
+          <div class="eng-icon">🤝</div>
+          <div>
+            <div class="eng-title">Satisfaction totale ou presque</div>
+            <div class="eng-desc">En cas d'insatisfaction, nous prenons acte de votre insatisfaction et ouvrons un nouveau ticket dans les meilleurs délais pour en discuter.</div>
+          </div>
+        </li>
+        <li class="eng-item">
+          <div class="eng-icon">🔐</div>
+          <div>
+            <div class="eng-title">Confidentialité maximale</div>
+            <div class="eng-desc">Vos données sont traitées avec le plus grand sérieux. Elles sont stockées dans un dossier hautement sécurisé quelque part sur un bureau.</div>
+          </div>
+        </li>
+        <li class="eng-item">
+          <div class="eng-icon">🏆</div>
+          <div>
+            <div class="eng-title">Équipe certifiée</div>
+            <div class="eng-desc">Nos agents ont suivi une formation complète de 45 minutes et sont titulaires d'un certificat de participation reconnu dans le secteur du support.</div>
+          </div>
+        </li>
+        <li class="eng-item">
+          <div class="eng-icon">📊</div>
+          <div>
+            <div class="eng-title">Suivi en temps réel</div>
+            <div class="eng-desc">Notre tableau de bord propriétaire surveille l'avancement de votre dossier H24 grâce à une technologie de pointe (un tableau blanc et des post-it).</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ESCALADE -->
+  <div class="card">
+    <div class="card-header">
+      <span class="icon">📞</span>
+      <h2>Contact & Escalade</h2>
+    </div>
+    <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+      <button class="btn-escalate" onclick="openModal()">
+        🚨 Parler à un responsable
+      </button>
+      <button class="btn-secondary" onclick="openModal2()">
+        📧 Envoyer un message complémentaire
+      </button>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Support Officiel Inès™</strong> — Division Excellence Client<br>
+  Certifié ISO 9001-Inès · NF EN 4782 · Label "On fait de notre mieux"<br>
+  © 2026 Support Officiel Inès™. Tous droits réservés. Toute reproduction est interdite sauf si Inès le demande.
+</footer>
+
+<!-- MODAL ESCALADE -->
+<div class="modal-overlay" id="modal1">
+  <div class="modal">
+    <div class="modal-top">
+      <span class="m-icon">📈</span>
+      <h3>Escalade — Niveau 2 Confirmée</h3>
+      <p>Référence escalade : ESC-2026-4782-N2</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-ref">
+        <strong>Votre demande a été transmise avec succès.</strong>
+        Un responsable de niveau 2 a été notifié par email, SMS, appel téléphonique, courrier recommandé et pigeon voyageur. Il vous contactera dans les meilleurs délais.
+      </div>
+      <div class="modal-warn">
+        ⚠️ <strong>Information importante :</strong> Le traitement par un responsable niveau 2 ajoute un délai supplémentaire de <strong>72 heures minimum</strong> au délai initial. En cas d'escalade niveau 3, compter 5 jours ouvrés additionnels.
+      </div>
+      <button class="btn-close" onclick="closeModal('modal1')">J'ai compris, je patiente</button>
+    </div>
+    <div class="modal-footer">
+      En cliquant sur "J'ai compris", vous acceptez nos conditions d'escalade révisées (v14.2.1).<br>
+      Aucun remboursement n'est possible pour les délais d'escalade.
+    </div>
+  </div>
+</div>
+
+<!-- MODAL MESSAGE -->
+<div class="modal-overlay" id="modal2">
+  <div class="modal">
+    <div class="modal-top">
+      <span class="m-icon">📬</span>
+      <h3>Message Enregistré</h3>
+      <p>Accusé de réception n° AR-2026-4782-MSG</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-ref">
+        <strong>Votre message a bien été reçu.</strong>
+        Il a été automatiquement ajouté à votre dossier et sera lu attentivement par notre équipe dans l'ordre d'arrivée. Vous êtes actuellement à la position <strong>#1 sur 1</strong> dans la file d'attente (rappel : tous les autres clients ont été supprimés).
+      </div>
+      <div class="modal-warn">
+        ℹ️ Pour ne pas allonger les délais de traitement, nous vous déconseillons d'envoyer plusieurs messages. Chaque message supplémentaire réinitialise votre position dans notre système de priorisation interne.
+      </div>
+      <button class="btn-close" onclick="closeModal('modal2')">Compris, je m'en remets à vous</button>
+    </div>
+    <div class="modal-footer">
+      Temps de lecture estimé par nos agents : 3 à 5 jours ouvrés.
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── COUNTDOWN TIMER ──
+  // Start at 47h 58min and count down very slowly (1 real second = ~15 timer seconds)
+  let totalSeconds = (47 * 3600) + (58 * 60);
+
+  function formatTimer(s) {
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    return [h, m, sec].map(v => String(v).padStart(2, '0')).join(':');
+  }
+
+  const timerEl = document.getElementById('timer');
+  const statusEl = document.getElementById('timer-status');
+
+  let lastUpdate = Date.now();
+
+  setInterval(() => {
+    if (totalSeconds > 0) {
+      totalSeconds -= 15; // slow but visible countdown
+      if (totalSeconds < 0) totalSeconds = 0;
+      timerEl.textContent = formatTimer(totalSeconds);
+      const delta = Math.floor((Date.now() - lastUpdate) / 1000);
+      statusEl.textContent = `🟢 Estimation recalculée il y a ${delta} sec`;
+    }
+  }, 1000);
+
+  setInterval(() => { lastUpdate = Date.now(); }, 1000);
+
+  // ── MODALS ──
+  function openModal() {
+    document.getElementById('modal1').classList.add('open');
+  }
+  function openModal2() {
+    document.getElementById('modal2').classList.add('open');
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  // Close on backdrop click
+  document.querySelectorAll('.modal-overlay').forEach(el => {
+    el.addEventListener('click', e => {
+      if (e.target === el) el.classList.remove('open');
+    });
+  });
+</script>
+</body>
+</html>
